@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aesthetic Page</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Fondo blur */
+.background{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:url('imagen.jpg') center/cover no-repeat;
+    filter:blur(18px) brightness(0.4);
+    transform:scale(1.2);
+}
+
+/* Partículas */
+.particle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    opacity:0.5;
+    animation:float 10s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100vh);
+    }
+}
+
+/* Botón inicial */
+#inicio{
+    position:absolute;
+    z-index:10;
+}
+
+button{
+    padding:18px 45px;
+    border:none;
+    border-radius:40px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 0 25px rgba(255,255,255,0.15);
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:rgba(255,255,255,0.25);
+}
+
+/* Contenido */
+#contenido{
+    opacity:0;
+    transition:2s;
+    z-index:5;
+    position:absolute;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* Imagen */
+.main-image{
+    width:320px;
+    max-width:85vw;
+    border-radius:28px;
+    box-shadow:
+    0 0 30px rgba(255,255,255,0.2),
+    0 0 60px rgba(255,192,203,0.2);
+    
+    animation:zoom 8s infinite alternate;
+}
+
+@keyframes zoom{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.05);
+    }
+}
+
+/* Texto */
+.texto{
+    margin-top:25px;
+    color:white;
+    font-size:30px;
+    font-weight:300;
+    letter-spacing:3px;
+    text-shadow:0 0 15px rgba(255,255,255,0.5);
+    animation:fade 3s infinite alternate;
+}
+
+@keyframes fade{
+    from{
+        opacity:0.6;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+/* Música */
+.music-btn{
+    margin-top:20px;
+    padding:10px 20px;
+    font-size:14px;
+    border-radius:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<!-- Partículas -->
+<script>
+for(let i=0;i<40;i++){
+    let p=document.createElement("div");
+    p.classList.add("particle");
+    
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=(5+Math.random()*10)+"s";
+    p.style.opacity=Math.random();
+
+    document.body.appendChild(p);
+}
+</script>
+
+<div id="inicio">
+    <button onclick="mostrar()">touch ♡</button>
+</div>
+
+<div id="contenido">
+    <img src="imagen.jpg" class="main-image">
+    
+    <div class="texto">
+        ÁNIMO TU PUEDES !!!
+    </div>
+
+    <button class="music-btn" onclick="toggleMusic()">
+        pausar música
+    </button>
+</div>
+
+<audio id="music" loop>
+    <source src="musica.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+let music=document.getElementById("music");
+
+function mostrar(){
+
+    document.getElementById("inicio").style.display="none";
+
+    let contenido=document.getElementById("contenido");
+    contenido.style.opacity="1";
+
+    music.play();
+}
+
+function toggleMusic(){
+
+    if(music.paused){
+        music.play();
+    }else{
+        music.pause();
+    }
+
+}
+
+</script>
+
+</body>
+</html>
